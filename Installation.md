@@ -59,5 +59,8 @@
   2. At the top tap _Storage_ and change to the storage where you copied the boot animation zip file
   3. Scroll down and tap the boot animation zip file
   4. At the bottom swipe to confirm
+  5. The log at the top should show the value of `ro.product.build`. Make note of it in case you have any problems
   5. Check the log at the top for any errors
   6. Tap _Reboot System_
+
+7. If you run into problems *after* flashing the boot animation, report them here: [Reporting issues](https://github.com/bmaupin/motorola-boot-animations/wiki/Reporting-issues)
