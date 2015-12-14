@@ -20,8 +20,14 @@
     - Moto G 2014  
       http://forum.xda-developers.com/moto-g-2014/orig-development/recovery-twrp-2-8-2-0-touch-recovery-t2979149
 
+    - Moto G 2014 LTE
+      http://forum.xda-developers.com/moto-g-lte/orig-development/recovery-twrp-2-8-6-0-touch-recovery-t3088800
+
     - Moto G 2013  
       http://forum.xda-developers.com/moto-g/development/recovery-twrp-2-8-2-0-touch-recovery-t2980621
+
+    - Moto G 2013 LTE
+      http://forum.xda-developers.com/moto-g/4g-development/collection-somcom3xs-experimental-corner-t2996266
 
   2. Install the custom recovery
     1. Boot to fastboot mode  
