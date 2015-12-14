@@ -34,7 +34,8 @@
       Power off the phone, press and hold volume down button, press power button, hold both for about 4 seconds and then let go
 
     2. Flash the custom recovery  
-      `sudo /path/to/android-sdk-linux/platform-tools/fastboot flash recovery twrp-2.8.7.0.-falcon_STOCK_NOTHEME.img`
+      
+            sudo /path/to/android-sdk-linux/platform-tools/fastboot flash recovery twrp-2.8.7.0.-falcon_STOCK_NOTHEME.img
 
 3. Download the desired boot animation  
   https://github.com/bmaupin/motorola-boot-animations/releases
@@ -70,3 +71,61 @@
   6. Tap _Reboot System_
 
 7. If you run into problems *after* flashing the boot animation, report them here: [Reporting issues](https://github.com/bmaupin/motorola-boot-animations/wiki/Reporting-issues)
+
+
+Manual installation
+---
+
+If for some reason you want to install the logo or boot animation manually (for example, if you only want to install one or the other, or you have a locked bootloader), follow these steps:
+
+#### Install the boot animation
+1. Download the desired boot animation  
+  https://github.com/bmaupin/motorola-boot-animations/releases
+
+2. Extract bootanimation.zip from the file you downloaded
+
+3. Copy the new bootanimation.zip to the phone
+
+        adb push bootanimation.zip /sdcard/
+
+4. See if /data/local/moodle/bootanimation.zip exists
+
+        adb shell
+        su
+        ls /data/local/moodle/bootanimation.zip
+
+5. If /data/local/moodle/bootanimation.zip exists:
+
+        adb shell
+        su
+        cp /sdcard/bootanimation.zip /data/local/moodle
+
+6. If /data/local/moodle/bootanimation.zip doesn't exist:
+  1. Remount /system as read-write
+
+            adb shell
+            su
+            mount -o remount,rw /system
+
+  2. Put the new bootanimation.zip file in place and set the permissions
+
+            cp /sdcard/bootanimation.zip /system/media
+            chmod 644 /system/media/bootanimation.zip
+
+  3. Clean up
+
+            rm /sdcard/bootanimation.zip
+            mount -o remount,ro /system
+
+#### Install the logo (requires an unlocked bootloader)
+1. Download the desired boot animation (the logo is included)  
+  https://github.com/bmaupin/motorola-boot-animations/releases
+
+2. Extract the appropriate logo from the file you downloaded  
+e.g. If you have the Moto G 2014 LTE, extract logo/moto-g-2014/logo.bin
+
+3. Boot to fastboot mode (see above)
+
+4. Flash the logo (requires the Android SDK Tools; see above)
+
+        sudo /path/to/android-sdk-linux/platform-tools/fastboot flash logo logo.bin
