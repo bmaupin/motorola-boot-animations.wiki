@@ -54,4 +54,5 @@ Add a new device
       1. If you get this error: `gzip: twrp-osprey-2.8.7-r4.img-ramdisk.gz: not in gzip format`:
 
               mv twrp-osprey-2.8.7-r4.img-ramdisk.gz twrp-osprey-2.8.7-r4.img-ramdisk.lzma
+              xz -d twrp-osprey-2.8.7-r4.img-ramdisk.lzma
               cpio -idv < twrp-osprey-2.8.7-r4.img-ramdisk
