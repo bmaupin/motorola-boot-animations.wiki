@@ -30,13 +30,20 @@
         2. Press the volume up button
 
   - Otherwise:
-    1. Install the Android SDK fastboot tool
+    1. Install the Android SDK platform tools
       - Ubuntu:
 
+              sudo apt-get install android-tools-adb
               sudo apt-get install android-tools-fastboot
 
+      - OS X:
+
+              brew install android-platform-tools
+
+      - Windows:  
+        http://forum.xda-developers.com/showthread.php?p=48915118
+
       - Others:  
-        Follow the instructions here:  
         https://developer.android.com/sdk/index.html#Other
 
     2. Download a compatible custom recovery for your phone
