@@ -11,6 +11,8 @@
 
 2. Download the desired boot animation  
   https://github.com/bmaupin/motorola-boot-animations/releases
+  - Download one of the stock ROM packages if you're running a stock ROM (if you're not sure, you're probably running a stock ROM)
+  - Download one of the custom ROM packages if you're running a custom ROM (CyanogenMod, Omni, etc)
 
 3. Copy the boot animation zip file to the phone (either internal storage or the SD card)
 
