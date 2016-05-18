@@ -23,8 +23,14 @@ Add a new boot animation
   4. Update logo.bin with the new logo
 
           cd motorola-boot-animations/newlogo
+          read width height <<<$(file logo_preview.png | grep -oP "\d{3,} x \d{3,}" | sed 's/x//g')
+          if [ "$width" -gt 720 ] || [ "$height" -gt 1280 ]; then
+              mv logo_preview.png logo_preview.png.bak
+              convert logo_preview.png.bak -resize 720x1280 logo_preview.png
+          fi
           for folder in `ls -1 logo`; do mlogo logo/$folder/logo.bin replace logo_boot logo_preview.png; done
           for folder in `ls -1 logo`; do mlogo logo/$folder/logo.bin replace logo_unlocked logo_preview.png; done
+          mv logo_preview.png.bak logo_preview.png
 
   5. Make sure the new logo.bin files are all 4 MiB or less (pack-animations.sh will verify this)
 
